@@ -2223,7 +2223,7 @@ public class NovedadCargaDocenteServiceImpl implements NovedadCargaDocenteServic
         List<DetalleResumen> detalles = ResumenCargaAssembler.fromNovedadList(
                 loadActivityDetails(novedad.getIdCargaDocente(), novedad.getIdNovedadCargaDocente()));
         boolean planta = novedad.getIdPersonaGeneral() != null
-                && trabajadorLaborRepository.existsVigenteByIdPersonaGeneral(
+                && trabajadorLaborRepository.existsPlantVigenteByIdPersonaGeneral(
                         novedad.getIdPersonaGeneral());
         
         boolean heredadoOnceMeses = OnceMesesReporteFilter.excludeInheritedInSecondPeriod(novedad.getOnceMeses(), numeroPeriodo);

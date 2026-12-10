@@ -1441,7 +1441,8 @@ public interface CargaDocenteRepository extends JpaRepository<CargaDocenteEntity
                         WHERE TRLA.PEGE_ID = CR.PEGE_ID
                         AND (
                             TRLA.TRLA_FECHAFINAL IS NULL
-                            OR TRLA.TRLA_FECHAFINAL >= CURRENT_DATE
+                            AND TRLA.CLDO_ID IS NOT NULL
+                            AND TRLA.DEDO_ID IS NOT NULL
                         )
                     )
                     THEN '1'

@@ -2817,7 +2817,7 @@ public class CoordinacionServiceImpl implements CoordinacionService {
         if (idPersonaGeneral == null) {
             return false;
         }
-        return trabajadorLaborRepository.existsVigenteByIdPersonaGeneral(idPersonaGeneral);
+        return trabajadorLaborRepository.existsPlantVigenteByIdPersonaGeneral(idPersonaGeneral);
     }
 
     private String normalizeUpperText(String value) {

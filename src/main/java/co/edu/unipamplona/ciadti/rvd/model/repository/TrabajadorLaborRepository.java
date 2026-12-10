@@ -23,9 +23,9 @@ public interface TrabajadorLaborRepository extends JpaRepository<TrabajadorLabor
             SELECT COUNT(trla) > 0
             FROM TrabajadorLaborEntity trla
             WHERE trla.idPersonaGeneral = :idPersonaGeneral
-                AND (trla.fechaFinal IS NULL OR trla.fechaFinal >= CURRENT_DATE)
+                AND (trla.fechaFinal IS NULL AND trla.idClasificacionDocente IS NOT NULL AND trla.idDedicacionDocente IS NOT NULL)
             """)
-    boolean existsVigenteByIdPersonaGeneral(@Param("idPersonaGeneral") Long idPersonaGeneral);
+    boolean existsPlantVigenteByIdPersonaGeneral(@Param("idPersonaGeneral") Long idPersonaGeneral);
 
     boolean existsByIdPersonaGeneralAndIdDocumentoVinculacionAndIdLabor(Long idPersonaGeneral, Long idDocumentoVinculacion, Long idLabor);
 
